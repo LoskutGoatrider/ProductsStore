@@ -1,0 +1,90 @@
+﻿<Window x:Class="ProductsStore.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ProductsStore"
+        mc:Ignorable="d"
+        Title="Магазин товаров" 
+        Height="450" Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="#0C4882">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" 
+                       Orientation="Horizontal" 
+                       VerticalAlignment="Center"
+                       Margin="10,0">
+                <Image Source="/Resources/logo.png"
+                       Height="30"
+                       Width="30"
+                       VerticalAlignment="Center"
+                       Stretch="Uniform"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" 
+                       Orientation="Horizontal" 
+                       HorizontalAlignment="Center">
+                <Button Name="btnShop" Content="Магазин" 
+                       Click="BtnShop_Click" 
+                       Background="Transparent"
+                       BorderBrush="White"/>
+                <Button Name="btnCart" Content="Корзина" 
+                       Click="BtnCart_Click" 
+                       Background="Transparent"
+                       BorderBrush="White"
+                       Margin="10,0"/>
+                <Button Name="btnOrders" Content="Заказы" 
+                       Click="BtnOrders_Click" 
+                       Background="Transparent"
+                       BorderBrush="White"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" 
+                       Orientation="Horizontal" 
+                       HorizontalAlignment="Right"
+                       Margin="10,0">
+
+                <StackPanel Name="UnauthorizedPanel" 
+                           Orientation="Horizontal">
+                    <Button Name="btnLogin" Content="Войти" 
+                           Click="BtnLogin_Click"
+                           Background="Transparent"
+                           BorderBrush="White"/>
+                    <Button Name="btnRegister" Content="Регистрация" 
+                           Click="BtnRegister_Click"
+                           Background="Transparent"
+                           BorderBrush="White"
+                           Margin="10,0"/>
+                </StackPanel>
+
+                <StackPanel Name="AuthorizedPanel" 
+                           Orientation="Horizontal" 
+                           Visibility="Collapsed">
+                    <TextBlock Name="tbUserName" 
+                             Text="Пользователь" 
+                             Foreground="White"
+                             VerticalAlignment="Center"
+                             Margin="0,0,10,0"/>
+                    <Button Name="btnLogout" Content="Выйти" 
+                           Click="BtnLogout_Click"
+                           Background="Transparent"
+                           BorderBrush="White"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <Frame Grid.Row="1" Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>

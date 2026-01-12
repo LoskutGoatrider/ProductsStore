@@ -1,0 +1,144 @@
+﻿<Page x:Class="ProductsStore.Pages.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ProductsStore.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Заказы"
+      Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Border Grid.Row="0" 
+                Background="#0C4882" 
+                Padding="15">
+            <TextBlock Text="Заказы" 
+                       FontSize="24" 
+                       FontWeight="Bold" 
+                       Foreground="White"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <ListView Grid.Row="1" 
+                  Name="ListViewOrders" 
+                  Margin="10">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Margin" Value="0,0,0,10"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#CCCCCC" 
+                            BorderThickness="1" 
+                            Background="White"
+                            Padding="15">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="150"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid Grid.Column="0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0" Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Заказ №" FontSize="16" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding OrdersId}" 
+                                               FontSize="16" 
+                                               FontWeight="Bold" 
+                                               VerticalAlignment="Center" 
+                                               Margin="5,0,0,0"/>
+                                </Grid>
+
+                                <Grid Grid.Row="1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0"
+                                               Text="Дата:"
+                                               FontSize="14"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Left"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="1"
+                                               Text="{Binding OrderDate, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center"
+                                               Margin="10,0,0,0"
+                                               HorizontalAlignment="Left"/>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0"
+                                               Text="Статус:"
+                                               FontSize="14"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Left"
+                                               Margin="0,8,0,0"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1"
+                                               Text="{Binding StatusName}" 
+                                               FontSize="14"
+                                               FontWeight="Bold"
+                                               Foreground="{Binding StatusColor}"
+                                               VerticalAlignment="Center"
+                                               Margin="10,8,0,0"
+                                               HorizontalAlignment="Left"/>
+                                </Grid>
+                            </Grid>
+
+                            <StackPanel Grid.Column="1" 
+                                        VerticalAlignment="Top"
+                                        HorizontalAlignment="Right">
+                                <TextBlock Text="{Binding TotalAmount, StringFormat='{}{0:N2} руб.'}" 
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="#0C4882"
+                                           Margin="0,0,0,10"
+                                           HorizontalAlignment="Right"/>
+
+                                <Button Content="Детали"
+                                        Click="ViewOrderDetails_Click"
+                                        Tag="{Binding OrdersId}"
+                                        Background="#0C4882"
+                                        Foreground="White"
+                                        Height="30"
+                                        Width="80"
+                                        HorizontalAlignment="Right"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <TextBlock Grid.Row="1"
+                   Name="tbNoOrders"
+                   Text="У вас пока нет заказов"
+                   FontSize="18"
+                   Foreground="#666666"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Visibility="Collapsed"/>
+    </Grid>
+</Page>
